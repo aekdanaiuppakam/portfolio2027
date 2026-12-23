@@ -9,27 +9,27 @@
   --surface: #E2E0DA;
   --surface-elevated: rgba(255, 255, 255, 0.62);
   --ink: #141413;
-  --ink-secondary: #66645F;
-  --ink-tertiary: #8E8C85;
-  --rule: rgba(20, 20, 19, 0.09);
-  --rule-strong: rgba(20, 20, 19, 0.16);
+  --ink-secondary: #52504B;
+  --ink-tertiary: #726F68;
+  --rule: rgba(20, 20, 19, 0.1);
+  --rule-strong: rgba(20, 20, 19, 0.2);
   --accent: #D9381E;
   --paper-white: #FAF9F6;
 
   /* Apple Editorial Liquid Glass Tokens (Light) */
   --glass-bg: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(252, 251, 248, 0.52) 100%
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(252, 251, 248, 0.58) 100%
   );
   --glass-pill-bg: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(248, 247, 243, 0.66) 100%
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(248, 247, 243, 0.72) 100%
   );
-  --glass-inset-bg: rgba(20, 20, 19, 0.035);
-  --glass-drawer-bg: rgba(249, 248, 244, 0.9);
-  --glass-border: rgba(20, 20, 19, 0.085);
+  --glass-inset-bg: rgba(20, 20, 19, 0.038);
+  --glass-drawer-bg: rgba(249, 248, 244, 0.94);
+  --glass-border: rgba(20, 20, 19, 0.1);
   --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
     inset 1px 0 0 0 rgba(255, 255, 255, 0.55);
   --glass-shadow: 0 14px 36px -14px rgba(20, 20, 19, 0.09),
@@ -38,7 +38,7 @@
     0 1px 3px rgba(20, 20, 19, 0.06);
   --glass-active-bg: #141413;
   --glass-active-ink: #FAF9F6;
-  --grain-opacity: 0.025;
+  --grain-opacity: 0.024;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -48,38 +48,38 @@
   --canvas-ambient-2: rgba(234, 78, 52, 0.065);
   --canvas-ambient-3: rgba(28, 28, 32, 0.55);
   --surface: #151517;
-  --surface-elevated: rgba(30, 30, 34, 0.62);
-  --ink: #F4F3EF;
-  --ink-secondary: #9B9992;
-  --ink-tertiary: #6C6A64;
-  --rule: rgba(244, 243, 239, 0.1);
-  --rule-strong: rgba(244, 243, 239, 0.18);
-  --accent: #EA4E34;
+  --surface-elevated: rgba(30, 30, 34, 0.68);
+  --ink: #F7F6F2;
+  --ink-secondary: #C6C3BA;
+  --ink-tertiary: #A19E95;
+  --rule: rgba(247, 246, 242, 0.13);
+  --rule-strong: rgba(247, 246, 242, 0.24);
+  --accent: #F05A40;
   --paper-white: #0A0A0B;
 
   /* Apple Editorial Liquid Glass Tokens (Dark) */
   --glass-bg: linear-gradient(
     155deg,
-    rgba(38, 38, 42, 0.68) 0%,
-    rgba(22, 22, 25, 0.54) 100%
+    rgba(36, 36, 40, 0.78) 0%,
+    rgba(20, 20, 23, 0.66) 100%
   );
   --glass-pill-bg: linear-gradient(
     180deg,
-    rgba(44, 44, 48, 0.78) 0%,
-    rgba(26, 26, 29, 0.68) 100%
+    rgba(44, 44, 49, 0.86) 0%,
+    rgba(24, 24, 28, 0.78) 100%
   );
-  --glass-inset-bg: rgba(255, 255, 255, 0.045);
-  --glass-drawer-bg: rgba(16, 16, 18, 0.91);
-  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-inset-bg: rgba(255, 255, 255, 0.055);
+  --glass-drawer-bg: rgba(15, 15, 17, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.14);
   --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
     inset 1px 0 0 0 rgba(255, 255, 255, 0.07);
   --glass-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.68),
     0 2px 8px rgba(0, 0, 0, 0.35);
   --glass-pill-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.72),
     0 2px 6px rgba(0, 0, 0, 0.4);
-  --glass-active-bg: #F4F3EF;
+  --glass-active-bg: #F7F6F2;
   --glass-active-ink: #0A0A0B;
-  --grain-opacity: 0.038;
+  --grain-opacity: 0.032;
 }
 
 @theme inline {
@@ -122,6 +122,12 @@ body {
 ::selection {
   background-color: var(--accent);
   color: #FAF9F6;
+}
+
+/* Global Accessible Keyboard Focus Ring */
+:where(a, button, input, textarea, select, [tabindex], [role="tab"], [role="slider"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Liquid Glass Architectural Surfaces */
@@ -198,8 +204,8 @@ body {
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(20px, 4vw, 56px);
-  padding-right: clamp(20px, 4vw, 56px);
+  padding-left: clamp(18px, 4vw, 56px);
+  padding-right: clamp(18px, 4vw, 56px);
 }
 
 /* Typography Helpers */
@@ -209,9 +215,9 @@ body {
 
 .font-mono-meta {
   font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  line-height: 1.45;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
@@ -288,6 +294,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
   .media-frame img,
   .media-frame video,

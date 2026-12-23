@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useStudio } from "./StudioProvider";
 
 interface MinimalVideoPlayerProps {
   src: string;
@@ -24,8 +25,10 @@ export function MinimalVideoPlayer({
   autoPlay = false,
   darkChrome = false,
 }: MinimalVideoPlayerProps) {
+  const { reducedMotion } = useStudio();
+  const effectiveAutoPlay = autoPlay && !reducedMotion;
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [isPlaying, setIsPlaying] = useState(effectiveAutoPlay);
   const [isMuted, setIsMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -44,13 +47,18 @@ export function MinimalVideoPlayer({
     el.addEventListener("play", handlePlay);
     el.addEventListener("pause", handlePause);
 
+    if (reducedMotion && !el.paused) {
+      el.pause();
+      setIsPlaying(false);
+    }
+
     return () => {
       el.removeEventListener("timeupdate", handleTime);
       el.removeEventListener("loadedmetadata", handleMeta);
       el.removeEventListener("play", handlePlay);
       el.removeEventListener("pause", handlePause);
     };
-  }, []);
+  }, [reducedMotion]);
 
   const togglePlay = () => {
     const el = videoRef.current;
@@ -77,6 +85,21 @@ export function MinimalVideoPlayer({
     el.currentTime = ratio * duration;
   };
 
+  const handleSliderKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const el = videoRef.current;
+    if (!el || !duration) return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      el.currentTime = Math.min(duration, el.currentTime + 2);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      el.currentTime = Math.max(0, el.currentTime - 2);
+    } else if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      togglePlay();
+    }
+  };
+
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
@@ -89,7 +112,7 @@ export function MinimalVideoPlayer({
           ref={videoRef}
           src={src}
           poster={poster}
-          autoPlay={autoPlay}
+          autoPlay={effectiveAutoPlay}
           muted={isMuted}
           loop
           playsInline
@@ -97,46 +120,47 @@ export function MinimalVideoPlayer({
         />
 
         {!isPlaying && (
-          <div className="absolute inset-0 bg-ink/20 flex items-center justify-center">
-            <span className="glass-pill rounded-full px-5 py-2 text-[12px] font-medium text-ink">
+          <div className="absolute inset-0 bg-ink/25 flex items-center justify-center">
+            <span className="glass-pill rounded-full px-5 py-2.5 text-[13px] font-medium text-ink">
               Play Film ▶
             </span>
           </div>
         )}
       </div>
 
-      {/* Frosted Liquid Glass Control Pill */}
+      {/* Frosted Liquid Glass Control Pill (Touch + Keyboard Accessible) */}
       <div
-        className={`rounded-full px-4 py-2 flex items-center gap-4 font-mono-meta text-[10px] ${
+        className={`rounded-full px-3 sm:px-4 py-1 flex items-center gap-3 sm:gap-4 font-mono-meta text-[11px] ${
           darkChrome
-            ? "bg-white/10 backdrop-blur-xl border border-white/15 text-[#FAF9F6]/85"
+            ? "bg-white/12 backdrop-blur-xl border border-white/18 text-[#FAF9F6]/90"
             : "glass-inset text-ink-secondary"
         }`}
       >
         <button
           type="button"
           onClick={togglePlay}
-          className={`cursor-pointer hover:text-accent transition-colors font-medium ${
+          className={`min-h-[40px] px-2 cursor-pointer hover:text-accent transition-colors font-medium ${
             darkChrome ? "text-[#FAF9F6]" : "text-ink"
           }`}
         >
-          {isPlaying ? "PAUSE" : "PLAY"}
+          {isPlaying ? "Pause" : "Play"}
         </button>
 
         {/* Capsule Progress Scrub Bar */}
         <div
           onClick={handleSeek}
+          onKeyDown={handleSliderKeyDown}
           role="slider"
           aria-label="Video timeline"
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(currentTime)}
           tabIndex={0}
-          className="relative flex-1 h-4 flex items-center cursor-pointer"
+          className="relative flex-1 h-8 flex items-center cursor-pointer rounded-full"
         >
           <div
             className={`w-full h-[3px] rounded-full ${
-              darkChrome ? "bg-white/20" : "bg-ink/15"
+              darkChrome ? "bg-white/25" : "bg-ink/18"
             }`}
           />
           <div
@@ -145,16 +169,16 @@ export function MinimalVideoPlayer({
           />
         </div>
 
-        <span className="tabular-nums">
+        <span className="tabular-nums shrink-0">
           {formatTime(currentTime)} / {formatTime(duration)}
         </span>
 
         <button
           type="button"
           onClick={toggleMute}
-          className="cursor-pointer hover:text-accent transition-colors"
+          className="min-h-[40px] px-2 cursor-pointer hover:text-accent transition-colors shrink-0"
         >
-          {isMuted ? "MUTED" : "SOUND"}
+          {isMuted ? "Muted" : "Sound"}
         </button>
       </div>
     </div>

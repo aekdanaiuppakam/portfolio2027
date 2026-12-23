@@ -46,28 +46,28 @@ export default async function CaseStudyPage({
       <main className="pt-8 pb-20 md:pt-12 md:pb-28">
         <div className="editorial-container">
           {/* Back Breadcrumb */}
-          <div className="pb-6 rule-b flex items-center justify-between font-mono-meta text-ink-secondary">
+          <div className="pb-5 rule-b flex flex-wrap items-center justify-between gap-3 font-mono-meta text-[11.5px] text-ink-secondary">
             <Link
-              href="/"
-              className="editorial-link text-ink hover:text-accent transition-colors"
+              href="/#works"
+              className="editorial-link min-h-[40px] text-ink hover:text-accent transition-colors"
             >
-              ← BACK TO MONOGRAPH
+              ← Back to Monograph
             </Link>
             <span>
-              CASE STUDY {project.index} / {String(projects.length).padStart(2, "0")}
+              Case Study {project.index} / {String(projects.length).padStart(2, "0")}
             </span>
           </div>
 
           {/* Editorial Title Block */}
-          <header className="pt-10 pb-10 md:pt-14 md:pb-12 rule-b">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-4 font-mono-meta text-ink-secondary">
+          <header className="pt-10 pb-10 md:pt-12 md:pb-12">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 mb-4 font-mono-meta text-[11.5px] text-ink-secondary">
               <span>{project.category}</span>
               <span>
                 [{project.format}] · {project.year}
               </span>
             </div>
 
-            <h1 className="text-[clamp(2.6rem,6.5vw,5.8rem)] leading-[0.95] tracking-[-0.03em] font-normal text-ink">
+            <h1 className="text-[clamp(2.4rem,6vw,5.4rem)] leading-[0.96] tracking-[-0.03em] font-medium text-ink">
               {project.title}
             </h1>
             <p className="pt-4 text-lg md:text-xl text-ink-secondary font-normal">
@@ -75,59 +75,67 @@ export default async function CaseStudyPage({
             </p>
           </header>
 
-          {/* 4-Column Swiss Metadata Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-7 rule-b">
+          {/* 4-Column Metadata Glass Inset */}
+          <div className="glass-panel rounded-[22px] p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
-              <span className="font-mono-meta text-ink-secondary block mb-1.5">
-                CLIENT
+              <span className="font-mono-meta text-[11px] text-ink-secondary block mb-1.5">
+                Client
               </span>
-              <span className="text-sm text-ink">{project.client}</span>
+              <span className="text-[14.5px] font-medium text-ink">
+                {project.client}
+              </span>
             </div>
             <div>
-              <span className="font-mono-meta text-ink-secondary block mb-1.5">
-                ROLE
+              <span className="font-mono-meta text-[11px] text-ink-secondary block mb-1.5">
+                Role
               </span>
-              <span className="text-sm text-ink">{project.role}</span>
+              <span className="text-[14.5px] font-medium text-ink">
+                {project.role}
+              </span>
             </div>
             <div>
-              <span className="font-mono-meta text-ink-secondary block mb-1.5">
-                DELIVERABLES
+              <span className="font-mono-meta text-[11px] text-ink-secondary block mb-1.5">
+                Deliverables
               </span>
-              <span className="text-sm text-ink">{project.deliverables}</span>
+              <span className="text-[14.5px] font-medium text-ink">
+                {project.deliverables}
+              </span>
             </div>
             <div>
-              <span className="font-mono-meta text-ink-secondary block mb-1.5">
-                YEAR
+              <span className="font-mono-meta text-[11px] text-ink-secondary block mb-1.5">
+                Year
               </span>
-              <span className="text-sm text-ink tabular-nums">{project.year}</span>
+              <span className="text-[14.5px] font-medium text-ink tabular-nums">
+                {project.year}
+              </span>
             </div>
           </div>
 
-          {/* Editorial Brief (Asymmetric 12-Col) */}
-          <section className="py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 rule-b">
+          {/* Editorial Brief (High-Contrast Thai Readability) */}
+          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 rule-b">
             <div className="lg:col-span-5">
-              <span className="font-mono-meta text-ink-secondary block mb-3">
-                OVERVIEW
+              <span className="font-mono-meta text-[11.5px] text-ink-secondary block mb-3">
+                Overview
               </span>
-              <p className="text-[19px] md:text-[22px] leading-[1.55] tracking-[-0.01em] text-ink font-normal">
+              <p className="text-[19px] md:text-[21px] leading-[1.62] tracking-[-0.01em] text-ink font-normal">
                 {project.summary}
               </p>
             </div>
 
             <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div>
-                <span className="font-mono-meta text-ink-secondary block mb-2.5">
-                  THE CHALLENGE
+                <span className="font-mono-meta text-[11.5px] text-ink-secondary block mb-2.5">
+                  The Challenge
                 </span>
-                <p className="text-[15px] leading-[1.78] text-ink/85">
+                <p className="text-[15.5px] leading-[1.82] text-ink/92">
                   {project.challenge}
                 </p>
               </div>
               <div>
-                <span className="font-mono-meta text-ink-secondary block mb-2.5">
-                  VISUAL APPROACH
+                <span className="font-mono-meta text-[11.5px] text-ink-secondary block mb-2.5">
+                  Visual Approach
                 </span>
-                <p className="text-[15px] leading-[1.78] text-ink/85">
+                <p className="text-[15.5px] leading-[1.82] text-ink/92">
                   {project.approach}
                 </p>
               </div>
@@ -135,7 +143,7 @@ export default async function CaseStudyPage({
           </section>
 
           {/* Modular Editorial Media Spreads */}
-          <section className="pt-14 md:pt-20 space-y-16 md:space-y-24">
+          <section className="pt-12 md:pt-16 space-y-14 md:space-y-20">
             {project.spreads.map((block, idx) => {
               if (block.type === "full") {
                 return (
@@ -160,7 +168,7 @@ export default async function CaseStudyPage({
                         />
                       </div>
                     )}
-                    <figcaption className="flex flex-wrap items-baseline justify-between gap-3 pt-1 font-mono-meta text-ink-secondary">
+                    <figcaption className="flex flex-wrap items-baseline justify-between gap-3 pt-1 font-mono-meta text-[11px] text-ink-secondary">
                       <span className="text-ink">{block.figure}</span>
                       <span>{block.caption}</span>
                     </figcaption>
@@ -188,7 +196,7 @@ export default async function CaseStudyPage({
                             className="w-full h-full object-cover"
                           />
                         </div>
-                        <figcaption className="flex items-baseline justify-between gap-3 font-mono-meta text-ink-secondary">
+                        <figcaption className="flex items-baseline justify-between gap-3 font-mono-meta text-[11px] text-ink-secondary">
                           <span className="text-ink">{item.figure}</span>
                           <span className="text-right">{item.caption}</span>
                         </figcaption>
@@ -202,22 +210,22 @@ export default async function CaseStudyPage({
               return (
                 <div
                   key={idx}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end py-6 rule-y"
+                  className="glass-panel rounded-[24px] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
                 >
-                  <div className="lg:col-span-4 space-y-3 lg:pb-2">
-                    <span className="font-mono-meta text-accent block">
+                  <div className="lg:col-span-5 space-y-3">
+                    <span className="font-mono-meta text-[11px] text-accent block">
                       {block.figure}
                     </span>
-                    <h2 className="text-xl font-normal tracking-[-0.015em] text-ink">
+                    <h2 className="text-xl font-semibold tracking-[-0.015em] text-ink">
                       {block.noteTitle}
                     </h2>
-                    <p className="text-[15px] leading-[1.75] text-ink-secondary">
+                    <p className="text-[15px] leading-[1.8] text-ink/88">
                       {block.noteBody}
                     </p>
                   </div>
-                  <div className="lg:col-span-7 lg:col-start-6">
+                  <div className="lg:col-span-7">
                     <div
-                      className={`w-full rounded-[18px] border border-[var(--rule)] bg-surface overflow-hidden ${
+                      className={`w-full rounded-[16px] border border-[var(--rule)] bg-surface overflow-hidden ${
                         block.aspect || "aspect-[16/10]"
                       }`}
                     >
@@ -235,24 +243,24 @@ export default async function CaseStudyPage({
           </section>
 
           {/* Next Project Editorial Footer */}
-          <section className="mt-24 pt-12 rule-t">
-            <span className="font-mono-meta text-ink-secondary block mb-4">
-              NEXT PROJECT
+          <section className="mt-20 pt-10 rule-t">
+            <span className="font-mono-meta text-[11px] text-ink-secondary block mb-4">
+              Next Project
             </span>
             <Link
               href={`/work/${nextProject.slug}`}
-              className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-4"
+              className="group glass-panel rounded-[22px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-accent/50 transition-colors"
             >
               <div className="flex items-baseline gap-4">
-                <span className="font-mono-meta text-ink-secondary group-hover:text-accent transition-colors">
+                <span className="font-mono-meta text-[12px] text-ink-secondary group-hover:text-accent transition-colors">
                   {nextProject.index}
                 </span>
-                <span className="text-[clamp(2rem,5vw,4.5rem)] leading-none tracking-[-0.03em] font-normal text-ink group-hover:italic group-hover:font-display-serif transition-all">
+                <span className="text-[clamp(1.8rem,4.5vw,3.6rem)] leading-none tracking-[-0.03em] font-medium text-ink">
                   {nextProject.title}
                 </span>
               </div>
-              <span className="font-mono-meta text-ink group-hover:text-accent transition-colors">
-                VIEW CASE STUDY →
+              <span className="glass-pill rounded-full px-4 py-2 font-mono-meta text-[11px] text-ink group-hover:text-accent transition-colors self-start sm:self-auto">
+                View Case Study →
               </span>
             </Link>
           </section>

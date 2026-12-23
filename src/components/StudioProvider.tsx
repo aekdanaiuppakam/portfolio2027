@@ -7,6 +7,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { MotionConfig } from "framer-motion";
 
 export type StudioTheme = "paper" | "darkroom";
 
@@ -15,6 +16,7 @@ interface StudioContextValue {
   toggleTheme: () => void;
   showGrid: boolean;
   toggleGrid: () => void;
+  reducedMotion: boolean;
 }
 
 const StudioContext = createContext<StudioContextValue>({
@@ -22,6 +24,7 @@ const StudioContext = createContext<StudioContextValue>({
   toggleTheme: () => {},
   showGrid: false,
   toggleGrid: () => {},
+  reducedMotion: false,
 });
 
 export function useStudio() {
@@ -31,8 +34,9 @@ export function useStudio() {
 export function StudioProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<StudioTheme>("paper");
   const [showGrid, setShowGrid] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
-  // Restore saved paper/darkroom preference
+  // Restore saved light/dark glass preference
   useEffect(() => {
     try {
       const saved = localStorage.getItem("aekdanai-theme") as StudioTheme | null;
@@ -45,6 +49,16 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
     } catch {
       document.documentElement.setAttribute("data-theme", "paper");
     }
+  }, []);
+
+  // Track prefers-reduced-motion reactively
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -70,6 +84,7 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
         target &&
         (target.tagName === "INPUT" ||
           target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
           target.isContentEditable)
       ) {
         return;
@@ -86,9 +101,9 @@ export function StudioProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <StudioContext.Provider
-      value={{ theme, toggleTheme, showGrid, toggleGrid }}
+      value={{ theme, toggleTheme, showGrid, toggleGrid, reducedMotion }}
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </StudioContext.Provider>
   );
 }

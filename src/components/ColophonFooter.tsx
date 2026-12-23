@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/data/site";
+import { useStudio } from "./StudioProvider";
 
 export function ColophonFooter() {
   const [copied, setCopied] = useState(false);
+  const { reducedMotion } = useStudio();
 
   const handleCopyEmail = async () => {
     try {
@@ -17,68 +19,68 @@ export function ColophonFooter() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   return (
-    <footer id="contact" className="pt-20 pb-10 md:pt-28 md:pb-12 rule-t scroll-mt-14">
+    <footer className="pt-16 pb-10 md:pt-24 md:pb-12 rule-t">
       <div className="editorial-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 md:pb-24">
-          <div className="lg:col-span-8 space-y-6">
-            <span className="font-mono-meta text-ink-secondary block">
-              04 / INQUIRIES &amp; COLLABORATION
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 md:pb-20">
+          <div className="lg:col-span-8 space-y-5">
+            <span className="font-mono-meta text-[11.5px] text-ink-secondary block">
+              Inquiries &amp; Collaboration
             </span>
 
-            <h2 className="text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.96] tracking-[-0.03em] font-normal text-ink">
+            <h2 className="text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[0.96] tracking-[-0.03em] font-medium text-ink">
               {siteConfig.contact.headlinePrefix}{" "}
               <em className="font-display-serif italic font-normal">
                 {siteConfig.contact.headlineItalic}
               </em>
             </h2>
 
-            <p className="text-[15.5px] leading-[1.75] text-ink-secondary max-w-[52ch]">
+            <p className="text-[15.5px] leading-[1.78] text-ink/88 max-w-[52ch]">
               {siteConfig.contact.note}
             </p>
 
             {/* Large Interactive Copyable Email */}
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+            <div className="pt-3 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 data-cursor={copied ? "COPIED ✓" : "COPY EMAIL"}
-                className="group text-left cursor-pointer"
+                className="group text-left cursor-pointer min-h-[44px]"
                 aria-label="Copy email address"
               >
-                <span className="block text-[clamp(1.35rem,2.6vw,2.2rem)] tracking-[-0.02em] font-normal text-ink border-b border-ink pb-1 group-hover:text-accent group-hover:border-accent transition-colors">
+                <span className="block text-[clamp(1.25rem,2.4vw,2rem)] tracking-[-0.02em] font-medium text-ink border-b border-ink pb-1 group-hover:text-accent group-hover:border-accent transition-colors">
                   {siteConfig.contact.email}
                 </span>
               </button>
 
               <span
-                className={`font-mono-meta px-2.5 py-1 border transition-colors ${
+                className={`rounded-full font-mono-meta text-[11px] px-3 py-1 border transition-colors ${
                   copied
                     ? "border-accent text-accent"
-                    : "border-ink/20 text-ink-secondary"
+                    : "border-[var(--rule-strong)] text-ink-secondary"
                 }`}
               >
-                {copied ? "COPIED ✓" : "CLICK TO COPY"}
+                {copied ? "Copied ✓" : "Tap to copy"}
               </span>
             </div>
           </div>
 
           {/* Right Column: Social Directory */}
           <div className="lg:col-span-3 lg:col-start-10 flex flex-col justify-end">
-            <span className="font-mono-meta text-ink-secondary block mb-4">
-              CHANNELS
+            <span className="font-mono-meta text-[11px] text-ink-secondary block mb-4">
+              Channels
             </span>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {siteConfig.contact.socials.map((item) => (
-                <li key={item.label} className="rule-b pb-2.5">
+                <li key={item.label} className="rule-b">
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between text-[15px] text-ink hover:text-accent transition-colors"
+                    className="min-h-[44px] flex items-center justify-between text-[15px] text-ink hover:text-accent transition-colors"
                   >
                     <span>{item.label}</span>
                     <span className="font-mono-meta">↗</span>
@@ -90,19 +92,19 @@ export function ColophonFooter() {
         </div>
 
         {/* Editorial Colophon Strip */}
-        <div className="pt-6 rule-t flex flex-wrap items-center justify-between gap-4 font-mono-meta text-ink-secondary">
+        <div className="pt-6 rule-t flex flex-wrap items-center justify-between gap-4 font-mono-meta text-[11px] text-ink-secondary">
           <span>
             © 2026 {siteConfig.name} — ALL RIGHTS RESERVED
           </span>
           <span className="hidden md:inline">
-            SET IN INSTRUMENT SERIF, IBM PLEX SANS THAI &amp; MONO · PRESS [G] FOR GRID
+            PLUS JAKARTA · INSTRUMENT SERIF · IBM PLEX THAI · PRESS [G] FOR GRID
           </span>
           <button
             type="button"
             onClick={scrollToTop}
-            className="text-ink hover:text-accent transition-colors cursor-pointer"
+            className="min-h-[40px] px-3.5 glass-badge rounded-full text-ink hover:text-accent transition-colors cursor-pointer"
           >
-            BACK TO TOP ↑
+            Back to Top ↑
           </button>
         </div>
       </div>

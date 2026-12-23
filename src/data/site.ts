@@ -8,8 +8,8 @@ export const siteConfig = {
   cityCode: "BKK",
   timezone: "Asia/Bangkok",
   availability: {
-    status: "Available for Q1–Q2 2026",
-    shortStatus: "Open for select projects",
+    status: "Open for select inquiries",
+    shortStatus: "Open for select inquiries",
     active: true,
   },
   seoDescription:
